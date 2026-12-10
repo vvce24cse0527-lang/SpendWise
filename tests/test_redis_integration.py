@@ -8,10 +8,11 @@ import os
 import uuid
 
 import pytest
+from fastapi.testclient import TestClient
+
 from app.config import Settings
 from app.main import create_app
 from app.redis_client import create_redis_client
-from fastapi.testclient import TestClient
 
 
 @pytest.mark.skipif(

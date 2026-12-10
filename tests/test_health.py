@@ -1,9 +1,10 @@
 """Tests for API health check and Prometheus metrics endpoints."""
 
 import redis
+from fastapi.testclient import TestClient
+
 from app.config import Settings
 from app.main import create_app
-from fastapi.testclient import TestClient
 
 
 class _BrokenRedis:

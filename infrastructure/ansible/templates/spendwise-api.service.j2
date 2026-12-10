@@ -1,0 +1,16 @@
+[Unit]
+Description=SpendWise FastAPI Backend
+After=network.target redis-server.service
+Requires=redis-server.service
+
+[Service]
+Type=simple
+User=hasnain
+WorkingDirectory=/mnt/d/SpendWise/SpendWise/backend
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/hasnain/.venvs/spendwise/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
